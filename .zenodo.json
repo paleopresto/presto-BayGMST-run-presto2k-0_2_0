@@ -1,0 +1,34 @@
+{
+  "title": "Presto2k-BayGMST: Bayesian reconstruction of Common Era global mean surface temperature from the Presto2k compilation (version 0.3.0)",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "McKay, Nicholas P.",
+      "affiliation": "School of Earth and Sustainability, Northern Arizona University"
+    },
+    {
+      "name": "Edge, David C.",
+      "affiliation": "School of Earth and Sustainability, Northern Arizona University"
+    },
+    {
+      "name": "Bagwell, Tyler E.",
+      "affiliation": "Department of Statistics, Rice University"
+    },
+    {
+      "name": "Emile-Geay, Julien",
+      "affiliation": "Department of Earth Sciences, University of Southern California"
+    },
+    {
+      "name": "Viens, Frederi G.",
+      "affiliation": "Department of Statistics, Rice University"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "description": "<p>Presto2k-BayGMST, a Bayesian reconstruction of Common Era global mean surface temperature with the BayGMST R package (development version 0.1.0.9000), from the 226 records of version 0.3.0 of the Presto2k compilation (LiPDverse export 2026-11-17b) that pass the local temperature screen, run on the Presto platform. The repository holds the configuration, the containerized workflow and the outputs, including 1000 posterior ensemble members, and reproduces the reconstruction.</p><p>The reconstruction outputs are released under CC BY 4.0; the code is under the repository's GPL-3.0 license. These files accompany McKay et al., Presto: open, interactive and reproducible paleoclimate reconstructions (submitted to Climate of the Past).</p>",
+  "keywords": [
+    "paleoclimate",
+    "reconstruction",
+    "Presto",
+    "LiPDverse"
+  ]
+}
