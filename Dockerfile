@@ -33,10 +33,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # ── CmdStan ─────────────────────────────────────────────────────────────────
 # Install cmdstan via cmdstanr at build time so the toolchain + headers are
-# baked into the image. Models still recompile on first sample() call (Stan
+# baked into the image. Pinned to 2.39.0 by release URL: resolving "latest" goes
+# through the GitHub API, which rate-limits unauthenticated CI builds. Models still recompile on first sample() call (Stan
 # emits per-model .o/.exe), but the cmdstan headers + stanc are pre-built.
 RUN R -e "install.packages('cmdstanr', repos = c('https://stan-dev.r-universe.dev', getOption('repos')))" && \
-    R -e "cmdstanr::install_cmdstan(cores = 2, overwrite = TRUE)" && \
+    R -e "cmdstanr::install_cmdstan(cores = 2, overwrite = TRUE, release_url = 'https://github.com/stan-dev/cmdstan/releases/download/v2.39.0/cmdstan-2.39.0.tar.gz')" && \
     R -e "cat('cmdstan path:', cmdstanr::cmdstan_path(), '\n')"
 
 # ── R packages used by BayGMST_v1.0.R + utils/PAGES2k_reducedProxy_UNSC.R ───
