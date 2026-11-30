@@ -56,12 +56,14 @@ RUN R -e "install.packages(c( \
     ), Ncpus = 2)"
 
 # ── BayGMST R package ───────────────────────────────────────────────────────
-# Installed from paleopresto/BayGMST_R at 0.1.0.9000 (branch
-# fix-reduce-proxies-na-screen): 0.1.0 plus reduce_proxies screening records
-# for missingness before zero-filling gaps, which LiPDverse pools need; switch
-# to install.packages("BayGMST") once a CRAN release carries the fix. Its Stan
+# Installed from paleopresto/BayGMST_R at 0.1.0.9000 (PR #11, commit 69a53cf):
+# 0.1.0 plus reduce_proxies screening records for missingness before
+# zero-filling gaps, which LiPDverse pools need; y_ins_fitted smoothed with
+# forward filtering, backward sampling, which corrects the credible bands over
+# the instrumental period; and reconstruction_ensemble(). Switch to
+# install.packages("BayGMST") once a CRAN release carries these. Its Stan
 # models compile at install time (instantiate), against the cmdstan above.
-ARG BAYGMST_REF=1987f99
+ARG BAYGMST_REF=69a53cf
 RUN R -e "install.packages(c('remotes','instantiate'), Ncpus = 2)" && \
     R -e "remotes::install_github('paleopresto/BayGMST_R@${BAYGMST_REF}', upgrade = 'never', Ncpus = 2)" && \
     R -e "library(BayGMST); stopifnot(instantiate::stan_cmdstan_exists())"

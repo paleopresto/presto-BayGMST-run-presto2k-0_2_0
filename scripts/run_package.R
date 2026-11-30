@@ -7,6 +7,8 @@
 #       read by scripts/csv_to_netcdf.py and the viz)
 #   <out>/reconstructions/fit_post_summaries.csv
 #   <out>/reconstructions/reduced_proxy.csv
+#   <out>/reconstructions/gmst_ensemble_members.csv.gz  1000 posterior draws;
+#       over the instrumental period, the estimate from proxies and forcings
 #   <out>/figures/reconstruction_ts.png   plot(fit): the manuscript figure
 #   <out>/figures/trace_plots.png
 #
@@ -101,6 +103,12 @@ legacy <- data.frame(
   T.lolo.95CrI = rec$T_lo_outer, T.hihi.95CrI = rec$T_hi_outer,
   type = rec$type)
 utils::write.csv(legacy, file.path(out, "reconstructions", "gmst_reconstruction_data.csv"), row.names = FALSE)
+
+# 1000 posterior ensemble members, one column per member. Over the
+# instrumental period they are the model's estimate from the reduced proxy and
+# forcings (y_ins_fitted), not the observations, as for the other methods.
+ens <- reconstruction_ensemble(fit, n_members = 1000, instrumental = "proxy_only")
+utils::write.csv(ens, gzfile(file.path(out, "reconstructions", "gmst_ensemble_members.csv.gz")), row.names = FALSE)
 
 post <- fit$fit$summary(variables = c("alpha0", "alpha1", "phi_R", "phi_T", "beta0",
                                       "betaG", "betaS", "betaV", "sigma_y", "sigma_z"))
